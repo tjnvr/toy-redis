@@ -13,11 +13,11 @@ class RedisConfigLoaderTest {
     @Test
     void shouldLoadConfig() {
         // given
-        String path = "src/test/resources/redis.conf";
+        String path = "src/main/resources/redis.conf";
         val absPath = new File(path).getAbsolutePath();
 
         // setup
-        val loader = new RedisConfigLoader(absPath, new DefaultLineParser());
+        val loader = new DefaultConfigLoader(absPath, new DefaultLineParser());
 
         // test
         val config = loader.load();
